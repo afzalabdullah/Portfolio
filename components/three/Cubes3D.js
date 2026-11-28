@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import Stage, { seeded, logoTexture } from "./Stage";
+import Stage, { seeded, logoPlane, logoMaterial, bodyMaterial } from "./Stage";
 
 const S = 0.9; // cube pitch
 const COUNT = 27;
@@ -33,8 +33,8 @@ function formations() {
     return new THREE.Vector3(Math.cos(a) * 2.4, Math.sin(a * 3) * 0.3, Math.sin(a) * 2.4);
   });
   const spin = cube.map(() => new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6)); // tumble while scattered
-  const from = cube.map(() => new THREE.Vector3((rnd() - 0.5) * 14, (rnd() - 0.2) * 8, (rnd() - 0.5) * 10));
-  return { shapes: [cube, cloud, sphere, helix, ring], sizes: [1, 0.8, 0.5, 0.55, 0.6], spin, from };
+  const dirs = cube.map((p) => p.clone().normalize()); // precomputed so the frame loop allocates nothing
+  return { dirs, shapes: [cube, cloud, sphere, helix, ring], sizes: [1, 0.8, 0.5, 0.55, 0.6], spin };
 }
 
 // 0 at the top of the page, rising by one for each next shape until the bottom.
@@ -46,36 +46,27 @@ const scrollShape = (n) => {
 function Cube({ k, i, F, state, dark, hot, onHover, onLeave }) {
   const ref = useRef();
   const v = useMemo(() => new THREE.Vector3(), []);
-  useFrame(({ clock }, dt) => {
+  useFrame((_, dt) => {
     const g = ref.current;
     const { f, born } = state.current;
     if (born == null) return; // waits behind the loading screen
-    // fly-in on arrival
-    const t = THREE.MathUtils.clamp((clock.elapsedTime - born - 0.2 - i * 0.05) / 1.1, 0, 1);
-    const intro = 1 - Math.pow(1 - t, 3);
     // blend between the two shapes either side of the scroll position
     const a = Math.floor(f), b = Math.min(a + 1, F.shapes.length - 1), m = smooth(f - a);
     v.lerpVectors(F.shapes[a][i], F.shapes[b][i], m);
-    if (hot && f < 0.2) v.addScaledVector(F.shapes[0][i].clone().normalize(), 0.45);
-    if (t < 1) v.lerpVectors(F.from[i], v, intro);
-    g.position.lerp(v, t < 1 ? 1 : 1 - Math.exp(-dt * 8));
+    if (hot && f < 0.2) v.addScaledVector(F.dirs[i], 0.45);
+    g.position.lerp(v, 1 - Math.exp(-dt * 8));
     g.scale.setScalar(THREE.MathUtils.lerp(F.sizes[a], F.sizes[b], m)); // smaller blocks so the outline of each shape reads
     // squared up as a cube, tumbling everywhere else
     const loose = Math.min(f, 1);
     const sp = F.spin[i];
-    g.rotation.set((1 - intro) * 3 + sp.x * loose, (1 - intro) * 2 + sp.y * loose, sp.z * loose);
+    g.rotation.set(sp.x * loose, sp.y * loose, sp.z * loose);
   });
   return (
-    <group ref={ref} position={F.from[i]} onPointerOver={(e) => { if (!k) return; e.stopPropagation(); onHover(); }} onPointerOut={onLeave}>
-      <RoundedBox args={[S * 0.92, S * 0.92, S * 0.92]} radius={0.1} smoothness={4} castShadow>
-        <meshPhysicalMaterial color={k ? k.bg : dark ? "#1f1f1f" : "#e5e5e5"} roughness={0.3} clearcoat={0.8} />
-      </RoundedBox>
+    <group ref={ref} position={F.shapes[0][i]} onPointerOver={(e) => { if (!k) return; e.stopPropagation(); onHover(); }} onPointerOut={onLeave}>
+      <RoundedBox args={[S * 0.92, S * 0.92, S * 0.92]} radius={0.1} smoothness={2} dispose={null} material={bodyMaterial(k ? k.bg : dark ? "#1f1f1f" : "#e5e5e5")} />
       {/* RoundedBox UVs stretch a texture, so the logo sits on its own flat plane on every face */}
       {k && FACES.map(([pos, rot], j) => (
-        <mesh key={j} position={pos} rotation={rot}>
-          <planeGeometry args={[S * 0.6, S * 0.6]} />
-          <meshBasicMaterial map={logoTexture(k)} transparent depthWrite={false} toneMapped={false} />
-        </mesh>
+        <mesh key={j} position={pos} rotation={rot} scale={S * 0.6} geometry={logoPlane} material={logoMaterial(k)} dispose={null} />
       ))}
     </group>
   );
@@ -98,6 +89,7 @@ function Block({ keys, dark }) {
     const s = state.current;
     if (++s.frames === 3) dispatchEvent(new Event("scene-ready")); // first frames drawn: the loader can lift
     if (s.born == null && document.documentElement.dataset.loaded) s.born = clock.elapsedTime;
+    group.current.visible = s.born != null; // hidden while the loader's own cube is on screen
     s.f += (scrollShape(F.shapes.length) - s.f) * (1 - Math.exp(-dt * 6)); // eased so fast scrolling still reads as motion
     // the cube tumbles on every axis; the other shapes settle upright and turn slowly so their outline stays clear
     const r = group.current.rotation, loose = Math.min(s.f, 1), k = 1 - Math.exp(-dt * 2 * loose);
@@ -114,9 +106,9 @@ function Block({ keys, dark }) {
   );
 }
 
-export default function Cubes3D({ keys }) {
+export default function Cubes3D({ keys, active = true }) {
   return (
-    <Stage camera={{ position: [0, 3, 8.5], fov: 34 }} shadowY={-2.2}>
+    <Stage camera={{ position: [0, 3, 8.5], fov: 34 }} shadowY={-2.2} active={active}>
       {(dark) => <Block keys={keys} dark={dark} />}
     </Stage>
   );

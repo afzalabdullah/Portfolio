@@ -3,7 +3,7 @@ import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { ACCENT, seeded, logoTexture } from "./Stage";
+import { ACCENT, seeded, logoPlane, logoMaterial, bodyMaterial, startDpr, isLite } from "./Stage";
 
 const S = 0.9;
 const H = S * 0.46 + 0.003;
@@ -32,14 +32,9 @@ function Piece({ k, home, from, spin, index, progress }) {
   });
   return (
     <group ref={ref} visible={false}>
-      <RoundedBox args={[S * 0.92, S * 0.92, S * 0.92]} radius={0.1} smoothness={3}>
-        <meshPhysicalMaterial color={k.bg} roughness={0.3} clearcoat={0.8} />
-      </RoundedBox>
+      <RoundedBox args={[S * 0.92, S * 0.92, S * 0.92]} radius={0.1} smoothness={2} dispose={null} material={bodyMaterial(k.bg)} />
       {FACES.map(([pos, rot], j) => (
-        <mesh key={j} position={pos} rotation={rot}>
-          <planeGeometry args={[S * 0.6, S * 0.6]} />
-          <meshBasicMaterial map={logoTexture(k)} transparent depthWrite={false} toneMapped={false} />
-        </mesh>
+        <mesh key={j} position={pos} rotation={rot} scale={S * 0.6} geometry={logoPlane} material={logoMaterial(k)} dispose={null} />
       ))}
     </group>
   );
@@ -73,7 +68,7 @@ function Build({ keys, progress }) {
 // The loading screen's centrepiece: the hero cube being put together block by block as the page loads.
 export default function LoaderCube({ keys, progress }) {
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [0, 1.5, 9], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={startDpr()} camera={{ position: [0, 1.5, 9], fov: 34 }} gl={{ antialias: !isLite(), alpha: true }}>
       <ambientLight intensity={0.6} />
       <directionalLight position={[4, 9, 5]} intensity={2.4} />
       <pointLight position={[-6, 3, -4]} intensity={30} color={ACCENT} />

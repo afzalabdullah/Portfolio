@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { startDpr } from "./Stage";
 
 // Face letter -> outward normal. A clockwise turn (seen from that side) is -90° about the normal.
 export const FACES = {
@@ -33,6 +34,7 @@ function stickerTexture(color, logo, fg) {
   return t;
 }
 
+const BODY = new THREE.MeshStandardMaterial({ color: "#111", roughness: 0.5 }); // one shared plastic body
 const SPEED = { play: 0.22, scramble: 0.07 }; // seconds per quarter turn
 const snap = (v) => Math.round(v);
 
@@ -72,7 +74,7 @@ export function dragMove(n, p, drag, toScreen) {
 // The cube itself: 26 cubies that are re-parented to a pivot for each layer turn, then snapped back to the grid.
 // Drag a sticker to turn its layer; drag the background to look around.
 function Cube({ api, logos, onMove, onSolved, controls }) {
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
   const drag = useRef(null);
   const root = useRef();
   const pivot = useMemo(() => new THREE.Group(), []);
@@ -105,17 +107,19 @@ function Cube({ api, logos, onMove, onSolved, controls }) {
   useEffect(() => {
     root.current.add(pivot);
     api.current = {
-      turn: (face, prime = false, fast = false, record = true) => queue.current.push({ ...faceMove(face, prime), fast, record }),
-      apply: (m, record = true) => queue.current.push({ ...m, fast: false, record }),
+      // renders on demand, so every queued turn asks for a frame
+      turn: (face, prime = false, fast = false, record = true) => { queue.current.push({ ...faceMove(face, prime), fast, record }); invalidate(); },
+      apply: (m, record = true) => { queue.current.push({ ...m, fast: false, record }); invalidate(); },
       reset: () => {
         queue.current = [];
         turning.current = null;
         objs.current.forEach((o, i) => { root.current.attach(o); o.position.copy(cubies[i].home); o.quaternion.identity(); });
         pivot.rotation.set(0, 0, 0);
+        invalidate();
       },
       busy: () => queue.current.length > 0 || !!turning.current,
     };
-  }, [api, cubies, pivot]);
+  }, [api, cubies, pivot, invalidate]);
 
   useFrame((_, dt) => {
     if (!turning.current) {
@@ -127,7 +131,9 @@ function Cube({ api, logos, onMove, onSolved, controls }) {
       turning.current = { ...next, t: 0 };
     }
     const m = turning.current;
-    m.t = Math.min(m.t + dt / (m.fast ? SPEED.scramble : SPEED.play), 1);
+    invalidate(); // keep frames coming until this turn (and the queue) is done
+    // capped: renders only on demand, so the first frame after a pause reports the whole idle time as dt
+    m.t = Math.min(m.t + Math.min(dt, 1 / 30) / (m.fast ? SPEED.scramble : SPEED.play), 1);
     const e = m.t < 1 ? 1 - Math.pow(1 - m.t, 3) : 1;
     pivot.quaternion.setFromAxisAngle(m.axis, m.dir * (Math.PI / 2) * e);
     if (m.t < 1) return;
@@ -176,9 +182,7 @@ function Cube({ api, logos, onMove, onSolved, controls }) {
     <group ref={root} onPointerDown={down}>
       {cubies.map((c, i) => (
         <group key={i} position={c.home} ref={(o) => (objs.current[i] = o)}>
-          <RoundedBox args={[0.96, 0.96, 0.96]} radius={0.08} smoothness={3}>
-            <meshStandardMaterial color="#111" roughness={0.5} />
-          </RoundedBox>
+          <RoundedBox args={[0.96, 0.96, 0.96]} radius={0.08} smoothness={2} material={BODY} />
           {c.stickers.map((s) => (
             <mesh key={s.key} position={s.n.clone().multiplyScalar(0.485)} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), s.n)}>
               <planeGeometry args={[0.86, 0.86]} />
@@ -194,7 +198,7 @@ function Cube({ api, logos, onMove, onSolved, controls }) {
 export default function RubikGame({ api, logos, onMove, onSolved }) {
   const controls = useRef(null);
   return (
-    <Canvas dpr={[1, 2]} camera={{ position: [4.6, 4, 6], fov: 38 }} gl={{ antialias: true, alpha: true }} style={{ touchAction: "none" }}>
+    <Canvas frameloop="demand" dpr={startDpr()} camera={{ position: [4.6, 4, 6], fov: 38 }} gl={{ antialias: true, alpha: true }} style={{ touchAction: "none" }}>
       <ambientLight intensity={1.1} />
       <directionalLight position={[5, 8, 6]} intensity={1.6} />
       <directionalLight position={[-6, -4, -5]} intensity={0.6} />

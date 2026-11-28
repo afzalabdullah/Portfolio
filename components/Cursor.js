@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 
 const WRAP = ".icon-btn, .theme-toggle"; // bare icon buttons the blob fills
 const LINKS = "a, button, [role=button], summary, label";
-const SIZE = 28;
+const SIZE = 40;
 
-// Solid blob that trails the mouse (stretching a little with speed) plus a dot that replaces the pointer.
+// Jelly blob that lags behind the mouse and stretches along its path, plus a small dot at the real pointer.
 // Over a bare icon button the blob settles behind it as a rounded square; difference blending flips the icon colour.
 export default function Cursor() {
   const blob = useRef(null);
@@ -46,7 +46,7 @@ export default function Cursor() {
       if (down) { tw *= 0.85; th *= 0.85; }
 
       // frame-rate independent easing
-      const kp = 1 - Math.exp(-dt * (wrap ? 22 : 16));
+      const kp = 1 - Math.exp(-dt * (wrap ? 22 : 9));
       const ks = 1 - Math.exp(-dt * 18);
       const px = x, py = y;
       x += (tx - x) * kp; y += (ty - y) * kp;
@@ -56,13 +56,13 @@ export default function Cursor() {
       const sm = 1 - Math.exp(-dt * 12);
       vx += ((x - px) / Math.max(dt, 1e-3) - vx) * sm;
       vy += ((y - py) / Math.max(dt, 1e-3) - vy) * sm;
-      const speed = wrap ? 0 : Math.min(Math.hypot(vx, vy) / 2500, 0.3);
+      const speed = wrap ? 0 : Math.min(Math.hypot(vx, vy) / 1400, 0.6);
       const angle = speed > 0.01 ? Math.atan2(vy, vx) : 0;
 
       el.style.width = `${w}px`; el.style.height = `${h}px`; el.style.borderRadius = `${Math.min(r, w / 2, h / 2)}px`;
-      el.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${angle}rad) scale(${1 + speed}, ${1 - speed * 0.5})`;
-      pt.style.transform = `translate(${mx - 2}px, ${my - 2}px)`;
-      el.style.opacity = shown && !deck ? (wrap ? 1 : 0.85) : 0; // hidden over the 3D cube
+      el.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotate(${angle}rad) scale(${1 + speed}, ${1 - speed * 0.45})`;
+      pt.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+      el.style.opacity = shown && !deck ? 1 : 0; // hidden over the 3D cube
       el.classList.toggle("on", !!wrap);
       pt.style.opacity = shown && !wrap && !deck ? 1 : 0;
       const settled = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(tw - w) + Math.abs(th - h) + Math.abs(tr - r) < 0.3 && Math.hypot(vx, vy) < 1;
@@ -92,7 +92,7 @@ export default function Cursor() {
   return (
     <>
       <div className="cursor" ref={blob} aria-hidden="true" />
-      <svg className="cursor-dot" ref={dot} aria-hidden="true" viewBox="0 0 22 24" width="22" height="24"><path d="M2 2 L20 10.5 L12 12.5 L8.5 21 Z" /></svg>
+      <div className="cursor-dot" ref={dot} aria-hidden="true" />
     </>
   );
 }

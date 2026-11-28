@@ -79,7 +79,7 @@ function Card({ p, onOpen }) {
     <li className="group glass relative flex flex-col overflow-hidden !rounded-3xl transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-lg"
       onMouseEnter={() => setLive(true)} onMouseLeave={() => { setLive(false); setShot(0); }}>
       <div className="relative aspect-[16/10] overflow-hidden bg-screen">
-        {p.images.map((src, i) => (
+        {p.images.map((src, i) => (i === 0 || live) && ( // later screens load only once the card is hovered
           <img key={src} src={src} alt="" loading="lazy"
             className={`absolute inset-0 size-full transition-all duration-700 ${phone ? "object-contain p-3" : "object-cover object-top"} ${i === shot ? "opacity-100" : "opacity-0"} group-hover:scale-[1.03]`} />
         ))}

@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer, OrbitControls } from "@react-three/drei";
+import { Environment, Lightformer, OrbitControls, PerformanceMonitor } from "@react-three/drei";
 import * as THREE from "three";
+import { isLite } from "../lite";
 
 export const ACCENT = "#a3e635";
 
@@ -48,6 +49,26 @@ export function logoTexture(k, fill = false) {
   return t;
 }
 
+export { isLite } from "../lite";
+// Pixel density to start at: full sharpness costs 4× the pixels on a 2× screen, so cap it.
+export const startDpr = () => (isLite() ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+
+// One plane and one material per logo, shared by every block that shows it (instead of one per face).
+export const logoPlane = new THREE.PlaneGeometry(1, 1);
+const mats = new Map();
+export function logoMaterial(k) {
+  if (!mats.has(k.name)) mats.set(k.name, new THREE.MeshBasicMaterial({ map: logoTexture(k), transparent: true, depthWrite: false, toneMapped: false }));
+  return mats.get(k.name);
+}
+// Body material per colour: clear-coat looks nicer but costs a second shading pass, so low-power devices get plain.
+const bodies = new Map();
+export function bodyMaterial(color) {
+  if (!bodies.has(color)) bodies.set(color, isLite()
+    ? new THREE.MeshStandardMaterial({ color, roughness: 0.35 })
+    : new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 0.8 }));
+  return bodies.get(color);
+}
+
 // Small seeded random so layouts are the same on every load.
 export function seeded(seed = 7) {
   let s = seed;
@@ -55,12 +76,18 @@ export function seeded(seed = 7) {
 }
 
 // Shared studio: lights, local light panels (no network), soft floor shadow, drag to orbit.
-export default function Stage({ children, camera, shadowY = -1.6, autoRotate = false }) {
+// `active` false stops rendering entirely (off screen, or covered by a full-screen panel).
+export default function Stage({ children, camera, shadowY = -1.6, autoRotate = false, active = true }) {
   const dark = useDarkTheme();
+  const [dpr, setDpr] = useState(startDpr);
+  const lite = isLite();
   return (
-    <Canvas shadows dpr={[1, 2]} camera={camera || { position: [0, 6.5, 9.5], fov: 34 }} gl={{ antialias: true, alpha: true }}>
+    <Canvas dpr={dpr} frameloop={active ? "always" : "never"} camera={camera || { position: [0, 6.5, 9.5], fov: 34 }}
+      gl={{ antialias: !lite, alpha: true, powerPreference: "high-performance" }}>
+      {/* drops resolution if the frame rate sags, and never climbs back above the start value */}
+      <PerformanceMonitor onDecline={() => setDpr(1)} />
       <ambientLight intensity={dark ? 0.4 : 0.75} />
-      <directionalLight position={[4, 9, 5]} intensity={dark ? 2.2 : 2.6} castShadow shadow-mapSize={[1024, 1024]} />
+      <directionalLight position={[4, 9, 5]} intensity={dark ? 2.2 : 2.6} />
       <pointLight position={[-6, 3, -4]} intensity={dark ? 30 : 12} color={ACCENT} />
       <Environment resolution={128}>
         <Lightformer form="rect" intensity={2.5} position={[0, 6, 2]} scale={[10, 4, 1]} />
@@ -68,7 +95,6 @@ export default function Stage({ children, camera, shadowY = -1.6, autoRotate = f
         <Lightformer form="ring" intensity={1.5} color={ACCENT} position={[6, 2, -3]} scale={3} />
       </Environment>
       {typeof children === "function" ? children(dark) : children}
-      <ContactShadows position={[0, shadowY, 0]} opacity={dark ? 0.7 : 0.35} scale={16} blur={2.6} far={5} />
       <OrbitControls enableZoom={false} enablePan={false} enableDamping rotateSpeed={0.6}
         autoRotate={autoRotate} autoRotateSpeed={0.6} minPolarAngle={0.2} maxPolarAngle={1.35} />
     </Canvas>

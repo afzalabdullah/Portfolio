@@ -97,11 +97,11 @@
 .stars i.big { width: 3px; height: 3px; background: var(--accent); }
 .shoot { display: none; }
 @keyframes twinkle { 50% { opacity: .1; } }
-[data-theme="dark"] .stars i { width: 3px; height: 3px; box-shadow: 0 0 6px rgb(255 255 255 / .8); }
+[data-theme="dark"] .stars i { width: 3px; height: 3px; }
 [data-theme="dark"] .stars i.big { width: 4px; height: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   [data-theme="dark"] .stars i { opacity: 0; background: #fff; animation: twinkle 4s ease-in-out var(--d) infinite, float var(--dur) linear var(--off) infinite; }
-  [data-theme="dark"] .stars i.big { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  [data-theme="dark"] .stars i.big { background: var(--accent); }
   [data-theme="dark"] .shoot { display: block; position: absolute; top: 12%; left: 70%; width: 140px; height: 1px; background: linear-gradient(90deg, #fff, transparent); opacity: 0; transform: rotate(-24deg); animation: shoot 9s ease-in 3s infinite; }
   [data-theme="dark"] .shoot + .shoot { top: 34%; left: 30%; animation-delay: 7.5s; animation-duration: 13s; }
 }
@@ -113,7 +113,7 @@
 @media (min-width: 1101px) {
   .deck-scene.floating { position: fixed; left: 0; top: 0; z-index: 0;
     transform: translate(calc(var(--px, 0) * 1px - 50%), calc(var(--py, 0) * 1px - 50%)) scale(var(--ps, 1));
-    opacity: var(--po, 1); filter: blur(var(--pb, 0)); will-change: transform, opacity; }
+    opacity: var(--po, 1); will-change: transform, opacity; } /* no blur filter: it re-filters the canvas every frame */
   .deck-scene.floating.asleep { pointer-events: none; }
 }
 .deck-loading { display: grid; place-items: center; width: 100%; height: 100%; }
@@ -142,12 +142,11 @@
 [data-theme="dark"] .theme-toggle .sun { display: block; }
 [data-theme="dark"] .theme-toggle .moon { display: none; }
 
-/* Custom cursor: lime blob + arrow; inverts only while wrapping a bare icon button */
+/* Custom cursor: cream jelly blob + dark dot (inked in the light theme); inverts only while wrapping a bare icon button */
 .cursor, .cursor-dot { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; will-change: transform; transition: opacity .25s; }
-.cursor { background: var(--accent); }
+.cursor { background: var(--text); }
 .cursor.on { background: #fff; mix-blend-mode: difference; }
-.cursor-dot { width: 22px; height: 24px; overflow: visible; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .35)); }
-.cursor-dot path { fill: var(--accent); stroke: #fafafa; stroke-width: 1.6; stroke-linejoin: round; }
+.cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1.5px var(--text); }
 @media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor, .cursor-dot { display: none; } }
 @media (pointer: fine) {
   .icon-btn, .theme-toggle { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
@@ -164,3 +163,7 @@ html.has-cursor dialog input { cursor: text !important; }
 
 dialog::backdrop { background: rgb(0 0 0 / .6); }
 dialog.wv::backdrop { background: transparent; }
+
+/* ---------- Small screens (low-power device rules live in Preloader.js) ---------- */
+/* Fewer animated stars on phones; none of the drifting/shooting ones on low-power devices. */
+@media (max-width: 700px) { .stars i:nth-child(n+41) { display: none; } }

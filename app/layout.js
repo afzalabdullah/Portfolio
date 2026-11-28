@@ -42,7 +42,7 @@ export const viewport = {
   ],
 };
 
-// Runs before paint: dark by default, or the visitor's saved choice, so the other theme never flashes.
+// which the CSS and the 3D scenes read to drop their most expensive effects.
 const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}`;
 
 export default function RootLayout({ children }) {
