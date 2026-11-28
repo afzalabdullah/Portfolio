@@ -53,8 +53,8 @@ export default function KeyDeck({ keys }) {
   }, []);
 
   return (
-    <div className="deck-wrap" ref={holder}>
-      <div className={`deck-scene gl${floating ? " floating" : ""}${asleep ? " asleep" : ""}`} ref={scene}
+    <div className="grid justify-items-center gap-8 lg:-mt-[90px] lg:min-h-[560px] lg:content-end" ref={holder}>
+      <div className={`deck-scene relative z-0 h-[340px] w-full touch-pan-y cursor-grab active:cursor-grabbing sm:h-[440px] sm:w-[min(560px,100%)] lg:h-[560px] lg:w-[720px] xl:h-[590px] xl:w-[780px]${floating ? " floating" : ""}${asleep ? " asleep" : ""}`} ref={scene}
         role="group" aria-label="My stack, as a 3D cube">
         <Cubes3D keys={keys} />
       </div>

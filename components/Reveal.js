@@ -1,13 +1,12 @@
 "use client";
 import { useEffect } from "react";
 
-const TARGETS = ".sec-head, .statement, .companies li, .showcase, .also-grid > li, .layer, .career > li, .gh-card, .learn-card, .foot-top > *, .foot-mark";
 
 // Fades content up as it scrolls into view; siblings stagger. Skipped entirely when the visitor prefers less motion.
 export default function Reveal() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = document.querySelectorAll(TARGETS);
+    const els = document.querySelectorAll("[data-reveal]");
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;

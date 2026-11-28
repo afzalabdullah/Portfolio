@@ -15,9 +15,9 @@ export default function CopyEmail({ email }) {
     }
   }
   return (
-    <a className="copy-email" href={`mailto:${email}`} onClick={copy}>
-      <span className="copy-text">{email}</span>
-      <span className="copy-hint" aria-live="polite">{done ? "Copied to clipboard" : "Click to copy"}</span>
+    <a className="mt-8 inline-block max-w-full rounded-2xl border border-glass-border bg-glass px-6 py-[18px] backdrop-blur-xl" href={`mailto:${email}`} onClick={copy}>
+      <span className="block border-b-2 border-current pb-1 font-display text-[clamp(1.05rem,2.2vw,1.6rem)] break-all text-accent">{email}</span>
+      <span className="mt-2.5 block text-xs text-muted" aria-live="polite">{done ? "Copied to clipboard" : "Click to copy"}</span>
     </a>
   );
 }

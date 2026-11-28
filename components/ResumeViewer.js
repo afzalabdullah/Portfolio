@@ -99,31 +99,31 @@ export default function ResumeViewer({ url, className = "nav-resume", label = "R
   return (
     <>
       <button className={className} onClick={show}>{label}</button>
-      <dialog ref={dlg} className="wv" aria-label="Resume viewer" onClose={() => { document.documentElement.style.overflow = ""; setOpen(false); }}>
-        <header className="wv-bar">
-          <span className="wv-avatar" aria-hidden="true">AA</span>
-          <div className="wv-who">
-            <strong>Abdullah Afzal</strong>
-            <span>{name}</span>
+      <dialog ref={dlg} className="wv m-0 h-dvh w-screen overflow-hidden border-0 bg-[#0b0b0b] p-0 text-[#e9edef] open:grid open:animate-pop grid-rows-[auto_minmax(0,1fr)]" aria-label="Resume viewer" onClose={() => { document.documentElement.style.overflow = ""; setOpen(false); }}>
+        <header className="flex items-center gap-2.5 border-b border-white/5 bg-[#1a1a1a] px-2.5 py-2 sm:gap-3.5 sm:px-4 sm:py-2.5">
+          <span className="grid size-[34px] flex-none place-items-center rounded-full bg-accent text-sm font-bold text-[#0d0d0d] sm:size-10" aria-hidden="true">AA</span>
+          <div className="grid min-w-0 flex-1 leading-snug">
+            <strong className="text-[.98rem] font-semibold">Abdullah Afzal</strong>
+            <span className="truncate text-xs text-[#9aa0a6]">{name}</span>
           </div>
-          <div className="wv-actions">
+          <div className="flex items-center gap-0.5 [&_:is(a,button)]:grid [&_:is(a,button)]:size-9 sm:[&_:is(a,button)]:size-10 [&_:is(a,button)]:place-items-center [&_:is(a,button)]:rounded-full [&_:is(a,button)]:text-[#c7ccd1] [&_:is(a,button)]:transition-colors [&_:is(a,button):hover]:bg-white/10 [&_:is(a,button):hover]:text-white [&_button:disabled]:opacity-35 [&_button:disabled]:bg-transparent">
             <button onClick={() => setZoom((z) => Math.max(z - 1, 0))} disabled={zoom === 0} aria-label="Zoom out" title="Zoom out">{icon(I.minus)}</button>
-            <span className="wv-zoom" aria-live="polite">{Math.round(ZOOMS[zoom] * 100)}%</span>
+            <span className="hidden min-w-[46px] text-center text-xs text-[#9aa0a6] tabular-nums sm:inline" aria-live="polite">{Math.round(ZOOMS[zoom] * 100)}%</span>
             <button onClick={() => setZoom((z) => Math.min(z + 1, ZOOMS.length - 1))} disabled={zoom === ZOOMS.length - 1} aria-label="Zoom in" title="Zoom in">{icon(I.plus)}</button>
-            <i className="wv-sep" aria-hidden="true" />
-            <a href={url} target="_blank" rel="noreferrer" aria-label="Open in new tab" title="Open in new tab">{icon(I.open)}</a>
+            <i className="mx-1.5 hidden h-[22px] w-px bg-white/10 sm:block" aria-hidden="true" />
+            <a className="max-sm:!hidden" href={url} target="_blank" rel="noreferrer" aria-label="Open in new tab" title="Open in new tab">{icon(I.open)}</a>
             <a href={url} download aria-label="Download" title="Download">{icon(I.down)}</a>
             <button onClick={close} aria-label="Close viewer" title="Close">{icon(I.close)}</button>
           </div>
         </header>
 
-        <div className="wv-stage" ref={stage} tabIndex={-1} onClick={(e) => e.target === stage.current && close()}>
+        <div className="flex min-h-0 flex-col items-center gap-[18px] overflow-auto overscroll-contain px-3 pt-4 pb-7 outline-none sm:px-6 sm:pt-7 sm:pb-10" ref={stage} tabIndex={-1} onClick={(e) => e.target === stage.current && close()}>
           {error && (
-            <p className="wv-msg">The preview couldn’t load. <a href={url} target="_blank" rel="noreferrer">Open the PDF</a> instead.</p>
+            <p className="m-auto text-center text-[#9aa0a6] [&_a]:text-accent">The preview couldn’t load. <a href={url} target="_blank" rel="noreferrer">Open the PDF</a> instead.</p>
           )}
-          {!doc && !error && <div className="wv-msg"><span className="deck-loading" /></div>}
+          {!doc && !error && <div className="m-auto size-[120px]"><span className="deck-loading" /></div>}
           {pages.map((n) => (
-            <canvas key={n} className="wv-page" data-n={n} ref={(c) => (pagesRef.current[n - 1] = c)} aria-label={`Page ${n}`} />
+            <canvas key={n} className="block flex-none rounded bg-white shadow-[0_2px_6px_rgb(0_0_0/.4),0_18px_50px_-20px_rgb(0_0_0/.8)]" data-n={n} ref={(c) => (pagesRef.current[n - 1] = c)} aria-label={`Page ${n}`} />
           ))}
         </div>
 

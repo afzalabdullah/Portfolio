@@ -19,31 +19,34 @@ export default async function GitHub() {
   const active = days.filter((d) => d.count > 0).length;
 
   return (
-    <section id="github" className="wrap gh">
-      <div className="sec-head">
+    <section id="github" className="mx-auto w-[min(1240px,100%-32px)] pt-32 pb-10 sm:w-[min(1240px,100%-48px)]">
+      <div data-reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
         <h2 className="sec-title">On GitHub</h2>
-        <a className="btn ghost" href={`https://github.com/${USER}`} target="_blank" rel="noreferrer">View my GitHub profile</a>
+        <a className="btn btn-ghost" href={`https://github.com/${USER}`} target="_blank" rel="noreferrer">View my GitHub profile</a>
       </div>
 
       {days.length > 0 ? (
-        <div className="gh-card">
-          <dl className="gh-stats">
-            <div><dt>Contributions in the last year</dt><dd>{data.total.lastYear.toLocaleString("en-US")}</dd></div>
-            <div><dt>Days with commits</dt><dd>{active}</dd></div>
-            <div><dt>Most in one day</dt><dd>{busiest}</dd></div>
+        <div data-reveal className="glass p-5 sm:p-8">
+          <dl className="mb-7 grid grid-cols-3 gap-5">
+            {[["Contributions in the last year", data.total.lastYear.toLocaleString("en-US")], ["Days with commits", active], ["Most in one day", busiest]].map(([t, v]) => (
+              <div key={t} className="flex flex-col-reverse gap-1">
+                <dt className="text-sm text-muted">{t}</dt>
+                <dd className="text-2xl leading-none font-semibold tracking-tight text-accent sm:text-[2.2rem]">{v}</dd>
+              </div>
+            ))}
           </dl>
-          <div className="gh-scroll">
-            <ol className="gh-grid" aria-label={`${data.total.lastYear} contributions in the last year`}>
-              {Array.from({ length: pad }, (_, i) => <li key={`p${i}`} className="gh-pad" />)}
+          <div className="overflow-x-auto pb-1.5 [direction:rtl]">
+            <ol className="ml-auto grid w-max auto-cols-[12px] grid-flow-col grid-rows-[repeat(7,12px)] gap-[3px] [direction:ltr]" aria-label={`${data.total.lastYear} contributions in the last year`}>
+              {Array.from({ length: pad }, (_, i) => <li key={`p${i}`} />)}
               {days.map((d) => (
-                <li key={d.date} className={`lv${d.level}`} title={`${d.count} contributions on ${d.date}`} />
+                <li key={d.date} className={`rounded-[3px] lv${d.level}`} title={`${d.count} contributions on ${d.date}`} />
               ))}
             </ol>
           </div>
-          <div className="gh-legend" aria-hidden="true">Less {[0, 1, 2, 3, 4].map((l) => <i key={l} className={`lv${l}`} />)} More</div>
+          <div className="mt-3 flex items-center justify-end gap-1 text-xs text-muted" aria-hidden="true">Less {[0, 1, 2, 3, 4].map((l) => <i key={l} className={`size-3 rounded-[3px] lv${l}`} />)} More</div>
         </div>
       ) : (
-        <p className="muted">My contribution history is on my GitHub profile.</p>
+        <p className="text-muted">My contribution history is on my GitHub profile.</p>
       )}
     </section>
   );
