@@ -8,8 +8,12 @@ const RubikGame = dynamic(() => import("./three/RubikGame"), { ssr: false, loadi
 
 const FACE_LIST = ["U", "D", "R", "L", "F", "B"];
 const FACE_NAME = { U: "Up", D: "Down", R: "Right", L: "Left", F: "Front", B: "Back" };
-// Centre logos, in the same order as the sides: up, down, right, left, front, back.
-const LOGOS = ["Flutter", ".NET", "React", "Python", "Next.js", "Docker"].map((n) => deckKeys.find((k) => k.name === n));
+// One stack logo per side (up, down, right, left, front, back); each side takes that logo's brand colour.
+// Picked so no two sides look alike: light cyan React sits well apart from deep purple .NET.
+const LOGOS = [
+  ["Next.js", "#f5f5f4", "#111"], ["JavaScript", "#F7DF1E", "#111"], ["Laravel", "#FF2D20", "#fff"],
+  [".NET", "#512BD4", "#fff"], ["Node.js", "#5FA04E", "#fff"], ["React", "#61DAFB", "#111"],
+].map(([name, color, fg]) => ({ ...deckKeys.find((k) => k.name === name), color, fg }));
 const time = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, "0")}.${Math.floor((ms % 1000) / 100)}`;
 
 // 20 random quarter turns, never the same side twice in a row.
@@ -52,7 +56,11 @@ export default function CubeGame({ className = "btn btn-ghost", label = "Play th
     if (state === "ready") { setState("playing"); setStart(Date.now()); setNow(Date.now()); }
     api.current.turn(face, p);
   };
-  const onMove = (m) => setMoves((l) => [...l, m]);
+  // a drag on the cube counts like a button turn, including starting the clock
+  const onMove = (m) => {
+    setState((s) => { if (s === "ready") { setStart(Date.now()); setNow(Date.now()); return "playing"; } return s; });
+    setMoves((l) => [...l, m]);
+  };
   const onSolved = () => setState((s) => (s === "playing" ? "solved" : s));
   const doScramble = () => {
     api.current?.reset();
@@ -64,7 +72,7 @@ export default function CubeGame({ className = "btn btn-ghost", label = "Play th
     const last = moves.at(-1);
     if (!last || api.current?.busy()) return;
     setMoves((l) => l.slice(0, -1));
-    api.current.turn(last.face, !last.prime, false, false); // the inverse turn is not counted as a move
+    api.current.apply({ ...last, dir: -last.dir }, false); // the inverse turn is not counted as a move
   };
 
   // Keyboard: U D R L F B turn clockwise, with Shift anticlockwise; Space scrambles.
@@ -90,7 +98,7 @@ export default function CubeGame({ className = "btn btn-ghost", label = "Play th
         <header className="flex items-center gap-4 px-4 py-3 sm:px-6">
           <div className="mr-auto">
             <h2 id="cube-title" className="font-display text-xl font-bold">Play the cube</h2>
-            <p className="text-xs text-muted">Drag to look around. Keys U D R L F B turn a side, Shift turns it back.</p>
+            <p className="text-xs text-muted">Drag a side of the cube to turn it, drag the background to look around. Keys U D R L F B work too, Shift turns back.</p>
           </div>
           <dl className="flex gap-5 text-right text-sm tabular-nums">
             <div><dt className="text-muted">Moves</dt><dd className="font-semibold">{moves.length}</dd></div>
