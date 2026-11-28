@@ -8,6 +8,8 @@ import Stage, { seeded, logoTexture } from "./Stage";
 const S = 0.9; // cube pitch
 const COUNT = 27;
 const smooth = (t) => t * t * (3 - 2 * t);
+const TAU = Math.PI * 2;
+const turn = (d) => ((((d + Math.PI) % TAU) + TAU) % TAU) - Math.PI; // shortest way round
 
 // Where each of the 27 blocks sits in every shape, in scroll order:
 // Rubik cube → scattered cloud → sphere → double helix → orbit ring.
@@ -17,22 +19,22 @@ function formations() {
   for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) cube.push(new THREE.Vector3(x * S, y * S, z * S));
   cube.sort((a, b) => b.length() - a.length() || rnd() - 0.5); // logo blocks on the outside, plain one in the centre
 
-  const cloud = cube.map(() => new THREE.Vector3((rnd() - 0.5) * 9, (rnd() - 0.5) * 6, (rnd() - 0.5) * 6));
+  const cloud = cube.map(() => new THREE.Vector3((rnd() - 0.5) * 7, (rnd() - 0.5) * 4.6, (rnd() - 0.5) * 5));
   const sphere = cube.map((_, i) => { // even points on a sphere (Fibonacci spiral)
     const y = 1 - (i / (COUNT - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
-    return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(2.3);
+    return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r).multiplyScalar(2.1);
   });
   const helix = cube.map((_, i) => {
     const strand = i % 2, t = Math.floor(i / 2) / 13, a = t * Math.PI * 3.2 + strand * Math.PI;
-    return new THREE.Vector3(Math.cos(a) * 1.5, (t - 0.5) * 5.2, Math.sin(a) * 1.5);
+    return new THREE.Vector3(Math.cos(a) * 1.3, (t - 0.5) * 4.4, Math.sin(a) * 1.3);
   });
   const ring = cube.map((_, i) => {
     const a = (i / COUNT) * Math.PI * 2;
-    return new THREE.Vector3(Math.cos(a) * 3, Math.sin(a * 3) * 0.35, Math.sin(a) * 3);
+    return new THREE.Vector3(Math.cos(a) * 2.4, Math.sin(a * 3) * 0.3, Math.sin(a) * 2.4);
   });
   const spin = cube.map(() => new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6)); // tumble while scattered
   const from = cube.map(() => new THREE.Vector3((rnd() - 0.5) * 14, (rnd() - 0.2) * 8, (rnd() - 0.5) * 10));
-  return { shapes: [cube, cloud, sphere, helix, ring], spin, from };
+  return { shapes: [cube, cloud, sphere, helix, ring], sizes: [1, 0.8, 0.5, 0.55, 0.6], spin, from };
 }
 
 // 0 at the top of the page, rising by one for each next shape until the bottom.
@@ -57,6 +59,7 @@ function Cube({ k, i, F, state, dark, hot, onHover, onLeave }) {
     if (hot && f < 0.2) v.addScaledVector(F.shapes[0][i].clone().normalize(), 0.45);
     if (t < 1) v.lerpVectors(F.from[i], v, intro);
     g.position.lerp(v, t < 1 ? 1 : 1 - Math.exp(-dt * 8));
+    g.scale.setScalar(THREE.MathUtils.lerp(F.sizes[a], F.sizes[b], m)); // smaller blocks so the outline of each shape reads
     // squared up as a cube, tumbling everywhere else
     const loose = Math.min(f, 1);
     const sp = F.spin[i];
@@ -96,7 +99,10 @@ function Block({ keys, dark }) {
     if (++s.frames === 3) dispatchEvent(new Event("scene-ready")); // first frames drawn: the loader can lift
     if (s.born == null && document.documentElement.dataset.loaded) s.born = clock.elapsedTime;
     s.f += (scrollShape(F.shapes.length) - s.f) * (1 - Math.exp(-dt * 6)); // eased so fast scrolling still reads as motion
-    const r = group.current.rotation; r.x += dt * 0.31 * (1 - Math.min(s.f, 1) * 0.6); r.y += dt * 0.4; r.z += dt * 0.17 * (1 - Math.min(s.f, 1));
+    // the cube tumbles on every axis; the other shapes settle upright and turn slowly so their outline stays clear
+    const r = group.current.rotation, loose = Math.min(s.f, 1), k = 1 - Math.exp(-dt * 2 * loose);
+    r.y += dt * 0.4;
+    if (loose < 0.5) { r.x += dt * 0.31; r.z += dt * 0.17; } else { r.x += turn(0.25 - r.x) * k; r.z += turn(-r.z) * k; }
   });
   return (
     <group ref={group} rotation={[0.35, 0.6, 0]} onPointerOut={() => setHot(null)}>

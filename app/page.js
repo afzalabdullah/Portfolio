@@ -11,6 +11,7 @@ import { deckKeys, stackIcon } from "../data/keys";
 import Reveal from "../components/Reveal";
 import CommandPalette from "../components/CommandPalette";
 import Preloader from "../components/Preloader";
+import CubeGame from "../components/CubeGame";
 
 // Fixed star positions so the build output never changes between renders.
 const STARS = Array.from({ length: 110 }, (_, i) => [(i * 37.3) % 100, (i * 61.7) % 100, (i % 7) * 0.6, i % 9 === 0, 18 + (i % 6) * 5, ((i * 13) % 21) - 10]);
@@ -62,6 +63,7 @@ export default async function Home() {
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z" /></svg>
               </a>
             </div>
+            <CubeGame className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent" label="Bored? Play the Rubik’s cube ↗" />
           </div>
           <KeyDeck keys={deckKeys} />
         </div>

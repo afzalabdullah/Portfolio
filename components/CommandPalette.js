@@ -15,6 +15,7 @@ export default function CommandPalette({ projects, email, resumeUrl }) {
     ...SECTIONS.map(([label, href]) => ({ group: "Go to", label, run: () => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }) })),
     ...projects.map((p) => ({ group: "Projects", label: p.title.split(" - ")[0], hint: p.category, run: () => dispatchEvent(new CustomEvent("open-project", { detail: p.id })) })),
     { group: "Actions", label: "Copy email address", hint: email, keep: true, run: async () => { try { await navigator.clipboard.writeText(email); setNote("Email copied"); } catch { location.href = `mailto:${email}`; } } },
+    { group: "Actions", label: "Play the Rubik’s cube", run: () => dispatchEvent(new Event("open-cube-game")) },
     { group: "Actions", label: "Open resume (PDF)", run: () => open(resumeUrl, "_blank", "noreferrer") },
     { group: "Actions", label: "Switch to dark theme", run: () => applyTheme("dark") },
     { group: "Actions", label: "Switch to light theme", run: () => applyTheme("light") },
