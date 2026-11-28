@@ -1,0 +1,598 @@
+{
+  "hero": {
+    "name": "Abdullah",
+    "roles": [
+      "System Design Engineer / Architect",
+      "System Design Engineer",
+      "Full Stack Architect",
+      "Enterprise Solutions Lead"
+    ],
+    "accent": "Afzal",
+    "status": "Open to Work",
+    "experience": "3+",
+    "profileImg": "/media/profile/profile_1784130551927.png",
+    "description": "Designing and engineering large-scale distributed systems with a focus on system architecture, scalability, and high-availability infrastructure. Based in Pakistan, engineering for global impact.",
+    "projectsCount": "20+"
+  },
+  "about": {
+    "tag": "The Architect",
+    "whoami": "I am a System Design Engineer, Architect and Team Lead specializing in architecting large-scale distributed systems, high-availability infrastructure, and enterprise-grade platforms that serve millions.",
+    "resumeUrl": "/media/1784737551516_Abdullah_Resume.pdf",
+    "titleName": "Abdullah",
+    "philosophy": "Design systems that scale. Architect solutions that endure. Engineer every layer — from infrastructure to interface.",
+    "profileImg": "/media/profile/profile_1784130551927.png",
+    "titleHighlight": "Afzal"
+  },
+  "skills": [
+    {
+      "title": "Frontend Development",
+      "skills": [
+        {
+          "icon": "SiNextdotjs",
+          "name": "React / Next.js",
+          "color": "#000000",
+          "level": "Advanced"
+        },
+        {
+          "icon": "SiJavascript",
+          "name": "JavaScript",
+          "color": "#F7DF1E",
+          "level": "Advanced"
+        },
+        {
+          "icon": "SiReact",
+          "name": "TypeScript",
+          "color": "#3178C6",
+          "level": "Proficient"
+        },
+        {
+          "icon": "SiTailwindcss",
+          "name": "Tailwind CSS",
+          "color": "#06B6D4",
+          "level": "Advanced"
+        },
+        {
+          "icon": "SiHtml5",
+          "name": "HTML5/CSS3",
+          "color": "#E34F26",
+          "level": "Expert"
+        }
+      ],
+      "description": "Building responsive, interactive, and high-performance user interfaces."
+    },
+    {
+      "title": "Backend & Systems",
+      "skills": [
+        {
+          "icon": "SiDotnet",
+          "name": "ASP.Net Core",
+          "color": "#512BD4",
+          "level": "Expert"
+        },
+        {
+          "icon": "SiNodedotjs",
+          "name": "Node.js / Express",
+          "color": "#339933",
+          "level": "Advanced"
+        },
+        {
+          "icon": "SiLaravel",
+          "name": "Laravel (PHP)",
+          "color": "#FF2D20",
+          "level": "Advanced"
+        },
+        {
+          "icon": "SiMysql",
+          "name": "MySQL / PostgreSQL",
+          "color": "#4479A1",
+          "level": "Expert"
+        },
+        {
+          "icon": "SiMongodb",
+          "name": "MongoDB",
+          "color": "#47A248",
+          "level": "Proficient"
+        }
+      ],
+      "description": "Architecting scalable server-side logic and robust database schemas."
+    },
+    {
+      "title": "Mobile & Hybrid",
+      "skills": [
+        {
+          "icon": "SiFlutter",
+          "name": "Flutter",
+          "color": "#02569B",
+          "level": "Expert"
+        },
+        {
+          "icon": "SiDart",
+          "name": "Dart",
+          "color": "#00CCFF",
+          "level": "Expert"
+        },
+        {
+          "icon": "SiFirebase",
+          "name": "Firebase",
+          "color": "#FFCA28",
+          "level": "Advanced"
+        }
+      ],
+      "description": "Creating seamless cross-platform mobile experiences."
+    },
+    {
+      "title": "DevOps & Tooling",
+      "skills": [
+        {
+          "icon": "SiDocker",
+          "name": "Docker",
+          "color": "#2496ED",
+          "level": "Proficient"
+        },
+        {
+          "icon": "SiGit",
+          "name": "Git / GitHub",
+          "color": "#F05032",
+          "level": "Expert"
+        },
+        {
+          "icon": "SiPostman",
+          "name": "Postman / API",
+          "color": "#FF6C37",
+          "level": "Advanced"
+        },
+        {
+          "icon": "SiFigma",
+          "name": "Figma (UI/UX)",
+          "color": "#F24E1E",
+          "level": "Proficient"
+        }
+      ],
+      "description": "Streamlining development workflows and infrastructure."
+    }
+  ],
+  "contact": {
+    "email": "afzalabdullah066@gmail.com",
+    "linkedin": "Abdullah Afzal",
+    "whatsapp": "",
+    "linkedinLink": "https://www.linkedin.com/in/engr-abdullah-afzal-96b962208/",
+    "whatsappLink": "https://api.whatsapp.com/send/?phone=923116702805&text&type=phone_number&app_absent=0"
+  },
+  "projects": [
+    {
+      "id": 10,
+      "title": "Qubase - One App for Every Database",
+      "link": "https://qubase-studio.vercel.app",
+      "category": "Desktop App + AI",
+      "tags": [
+        "Desktop App",
+        "Databases",
+        "AI Assistant",
+        "SQL",
+        "Data Visualization"
+      ],
+      "description": "A desktop database client for PostgreSQL, MySQL, MongoDB, Redis, Snowflake and 22 more, with a visual query builder, ER diagrams, charts and a built-in AI assistant.",
+      "longDescription": "Qubase connects to 27 databases from one Windows app.\n\nKey features include:\n- Build queries by dragging tables; joins come from foreign keys.\n- ER diagrams of any schema, with saved layouts.\n- AI assistant that sees your editor and writes queries; Explore mode runs read-only queries on its own.\n- Charts, map view for geo data, and scheduled reports (Excel, CSV, JSON, HTML).\n- Production safety: read-only connections and blocked unsafe UPDATE/DELETE.",
+      "images": [
+        "/media/projects/qubase/1.png",
+        "/media/projects/qubase/2.png",
+        "/media/projects/qubase/3.png",
+        "/media/projects/qubase/4.png",
+        "/media/projects/qubase/5.png"
+      ]
+    },
+    {
+      "id": 1,
+      "link": "https://trackio.com.pk",
+      "tags": [
+        "Fleet Management",
+        "Real-time Tracking",
+        "IoT",
+        "Analytics",
+        "Web App"
+      ],
+      "title": "Trackio - Fleet Control Center",
+      "images": [
+        "/media/projects/trackio/1.png",
+        "/media/projects/trackio/2.jpg",
+        "/media/projects/trackio/3.jpg",
+        "/media/projects/trackio/4.jpg"
+      ],
+      "category": "Web App",
+      "description": "Real-time GPS fleet platform: live vehicle tracking, incident command queue, remote engine cut, fuel and idling analytics, and tracker hardware management.",
+      "longDescription": "Trackio is a fleet control center used by businesses in Karachi to run their vehicles day to day.\n\nKey features include:\n- Live map of every vehicle, with location updates every 10 seconds.\n- Incident command queue for SOS, low battery, overspeed and power-cut alerts.\n- Remote engine cut and restore from the console.\n- Fuel, distance and idling analytics with daily trends.\n- Tracker hardware inventory, installations and connectivity monitoring.\n- Separate admin app and client portal."
+    },
+    {
+      "id": 11,
+      "title": "Rajby Textiles - Corporate Website",
+      "category": "Website",
+      "description": "Corporate website for a denim manufacturer established in 1972, with seasonal design books, sustainability facts, certifications and global clients.",
+      "longDescription": "Corporate website for Rajby Textiles, a vertically integrated denim fabric and garment manufacturer exporting to leading global brands.\nThe site presents quick facts and live counters (3.2M+ meters of fabric a month), interactive seasonal design books (North Star, Color Lab, Multiverse, Golden Age, Mellow, Decoded), compliance certifications and a client wall, with light and dark themes and language switching.",
+      "tags": [
+        "Next.js",
+        "Responsive",
+        "Animations",
+        "Dark Mode",
+        "i18n"
+      ],
+      "images": [
+        "/media/projects/rajby-textiles/1.jpg",
+        "/media/projects/rajby-textiles/2.jpg",
+        "/media/projects/rajby-textiles/3.jpg",
+        "/media/projects/rajby-textiles/4.jpg"
+      ],
+      "link": "https://rajbytextiles.com"
+    },
+    {
+      "id": 3,
+      "link": "https://www.kodekinetics.com/",
+      "tags": [
+        "Next.js",
+        "React",
+        "Agency"
+      ],
+      "title": "Kode Kinetics",
+      "images": [
+        "/media/projects/kode-kinetics/kodekinetics-home.png",
+        "/media/projects/kode-kinetics/kodekinetics.png"
+      ],
+      "category": "Website",
+      "description": "Professional website for Kode Kinetics Software Agency showcasing services, portfolio, and client work."
+    },
+    {
+      "id": 4,
+      "tags": [
+        "ASP.NET Core MVC",
+        "MSSQL",
+        "Gym Management"
+      ],
+      "title": "R Fitness - Gym Management System",
+      "images": [
+        "/media/projects/rfitness/1.jpg",
+        "/media/projects/rfitness/2.jpg",
+        "/media/projects/rfitness/3.jpg",
+        "/media/projects/rfitness/4.jpg"
+      ],
+      "category": "Web App",
+      "description": "Gym management system for R Fitness: member registration, biometric attendance (ZKTeco), fees and payments, staff salaries, WhatsApp/email reminders and reports.",
+      "link": "https://rfitness.runasp.net"
+    },
+    {
+      "id": 5,
+      "tags": [
+        "AI",
+        "Inventory",
+        "Sales",
+        "RFQ",
+        "Automation"
+      ],
+      "title": "NEXORA - The Intelligence Platform",
+      "images": [
+        "/media/projects/nexora-the-intelligence-platform/1.png",
+        "/media/projects/nexora-the-intelligence-platform/2.png",
+        "/media/projects/nexora-the-intelligence-platform/3.png",
+        "/media/projects/nexora-the-intelligence-platform/4.png",
+        "/media/projects/nexora-the-intelligence-platform/5.png"
+      ],
+      "category": "Web App",
+      "description": "RFQ Automation along with Inventory Management",
+      "longDescription": "Nexora is an intelligent platform designed to streamline business operations through automated RFQ processing and comprehensive inventory tracking. It features AI-powered sales insights, performance tracking, conversion rate optimization, and automated price recommendations to drive business growth."
+    },
+    {
+      "id": 6,
+      "tags": [
+        "Finance",
+        "Mobile App"
+      ],
+      "title": "Expense Tracker App",
+      "images": [
+        "/media/projects/expense-tracker-app/exp-1.png",
+        "/media/projects/expense-tracker-app/exp-2.png",
+        "/media/projects/expense-tracker-app/exp-3.png",
+        "/media/projects/expense-tracker-app/exp-4.png",
+        "/media/projects/expense-tracker-app/exp-5.png",
+        "/media/projects/expense-tracker-app/exp-6.png",
+        "/media/projects/expense-tracker-app/exp-7.png",
+        "/media/projects/expense-tracker-app/exp-8.png",
+        "/media/projects/expense-tracker-app/exp-9.png",
+        "/media/projects/expense-tracker-app/exp-10.png",
+        "/media/projects/expense-tracker-app/exp-11.png",
+        "/media/projects/expense-tracker-app/exp-12.png"
+      ],
+      "category": "Flutter",
+      "description": "Clean and modern expense tracker app built with Flutter and Firebase for personal finance management."
+    },
+    {
+      "id": 7,
+      "tags": [
+        "Flutter",
+        "FaceNet",
+        "Facial Recognition",
+        "Attendance",
+        "ERP"
+      ],
+      "title": "Rajby FaceSense - Facial Recognition Attendance",
+      "images": [
+        "/media/projects/faical-recogintion-system/f3.jpeg",
+        "/media/projects/faical-recogintion-system/f2.jpeg",
+        "/media/projects/faical-recogintion-system/f1.jpeg",
+        "/media/projects/faical-recogintion-system/f4.jpeg"
+      ],
+      "category": "AI + Flutter",
+      "description": "Flutter attendance app that clocks employees in and out by face, using a FaceNet model, and syncs with the company ERP.",
+      "longDescription": "Rajby FaceSense is an enterprise biometric attendance app built in Flutter and connected to the ERP.\nEmployees clock in and out by standing in front of the camera: a FaceNet model matches the face against registered profiles. The same face match unlocks each employee’s monthly records, showing present, late, absent, leave and off days plus a summary of time deductions. Settings include dark mode and a choice of corporate accent colours."
+    },
+    {
+      "id": 8,
+      "tags": [
+        "ASP.NET Core MVC",
+        "SQL Server",
+        "ZKTeco",
+        "Payroll"
+      ],
+      "title": "HRMS & Payroll System",
+      "images": [
+        "/media/projects/hrms-payroll-system/dashboard.png"
+      ],
+      "category": "Web App",
+      "description": "Payroll and HR platform for 1,000+ employees with ZKTeco biometric attendance, payslips, approvals and automated emails.",
+      "longDescription": "Scalable payroll management system built with ASP.NET Core MVC for a workforce of 1,000+.\nIt calculates salaries, pulls attendance straight from ZKTeco biometric devices, manages deductions and allowances, generates payslips, emails them automatically and routes changes through multi-level approvals. A companion Flutter face-recognition app handles management attendance and only works inside office premises."
+    }
+  ],
+  "qualification": {
+    "education": [
+      {
+        "end": "2024-01-01",
+        "date": "2020 – 2024",
+        "start": "2020-01-01",
+        "title": "PAF - KIET",
+        "detail": "GPA 3.47 / 4.0",
+        "current": false,
+        "subtitle": "BE Software Engineering"
+      },
+      {
+        "end": "2020-01-01",
+        "date": "2018 – 2020",
+        "start": "2018-01-01",
+        "title": "Govt. National College",
+        "detail": "Pre-Engineering",
+        "current": false,
+        "subtitle": "Intermediate"
+      },
+      {
+        "end": "2018-01-01",
+        "date": "2008 – 2018",
+        "start": "2008-01-01",
+        "title": "Seerat-E-Complex",
+        "detail": "Science",
+        "current": false,
+        "subtitle": "Matriculation"
+      }
+    ],
+    "experience": [
+      {
+        "start": "2024-12-01",
+        "end": null,
+        "date": "Dec 2024 – Present",
+        "title": "Kode Kinetics",
+        "subtitle": "System Design Engineer / Architect · Team Lead",
+        "place": "Remote, part-time (Manassas, VA, USA)",
+        "detail": "Designs and builds scalable enterprise applications and ERP platforms end to end with ASP.NET Core, SQL Server and Flutter: architecture, database design, APIs, workflow automation, security and performance.",
+        "highlights": [
+          "System architecture",
+          "ERP platforms",
+          "ASP.NET Core"
+        ],
+        "current": true
+      },
+      {
+        "start": "2024-11-01",
+        "end": null,
+        "date": "Nov 2024 – Present",
+        "title": "Rajby Textiles (Pvt.) Ltd",
+        "subtitle": "System Design Engineer / Architect",
+        "place": "Karachi, Pakistan",
+        "detail": "Builds and maintains the company's core ERP. Integrated the Sales module with FBR Digital Invoicing for compliant, real-time tax invoice reporting, and designed the Payroll system.",
+        "highlights": [
+          "Payroll for 2,000+ employees",
+          "FBR Digital Invoicing",
+          "Core ERP"
+        ],
+        "current": true
+      },
+      {
+        "start": "2024-08-01",
+        "end": "2024-11-01",
+        "date": "Aug 2024 – Nov 2024",
+        "title": "TPL Trakker Ltd.",
+        "subtitle": "Assistant Manager II, Research and Development",
+        "place": "Karachi, Pakistan",
+        "detail": "Led IoT and software projects and a team turning technical requirements into working products and services.",
+        "highlights": [
+          "Team lead",
+          "IoT products"
+        ],
+        "current": false
+      },
+      {
+        "start": "2023-08-01",
+        "end": "2024-08-01",
+        "date": "Aug 2023 – Aug 2024",
+        "title": "TPL Trakker Ltd.",
+        "subtitle": "Trainee Engineer, Research and Development",
+        "place": "Karachi, Pakistan",
+        "detail": "Worked across IoT hardware and software: scoped client requirements and designed and built IoT solutions.",
+        "highlights": [
+          "Hardware and software",
+          "Client requirements"
+        ],
+        "current": false
+      },
+      {
+        "start": "2023-05-01",
+        "end": "2023-08-01",
+        "date": "May 2023 – Aug 2023",
+        "title": "TPL Trakker Ltd.",
+        "subtitle": "Intern, Research and Development",
+        "place": "Karachi, Pakistan",
+        "detail": "Embedded systems and IoT: wrote efficient Embedded C software for devices and added IoT connectivity.",
+        "highlights": [
+          "Embedded C"
+        ],
+        "current": false
+      },
+      {
+        "start": "2023-01-01",
+        "end": "2023-02-01",
+        "date": "Jan 2023 – Feb 2023",
+        "title": "Pakistan Aeronautical Complex, Kamra",
+        "subtitle": "Intern",
+        "place": "Peshawar, Pakistan",
+        "detail": "Assisted senior engineers with design, testing and maintenance on software for aerospace applications.",
+        "highlights": [
+          "Aerospace software"
+        ],
+        "current": false
+      }
+    ]
+  },
+  "certifications": [
+    {
+      "title": "Developing Back-End Apps with Node.js and Express",
+      "issuer": "IBM, via Coursera",
+      "detail": "RESTful APIs, database management and asynchronous operations in Node.js and Express.",
+      "link": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~6X75YAU5D6EA/CERTIFICATE_LANDING_PAGE~6X75YAU5D6EA.jpeg"
+    },
+    {
+      "title": "Foundations: Data, Data, Everywhere",
+      "issuer": "Google, via Coursera",
+      "detail": "Core data analytics concepts and using data for business decisions and problem solving.",
+      "link": "https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~KPT7887DQP8W/CERTIFICATE_LANDING_PAGE~KPT7887DQP8W.jpeg"
+    },
+    {
+      "title": "Web Engineering (PHP and CodeIgniter)",
+      "issuer": "Govt. of Sindh, Hunar Institute of Technology",
+      "detail": "Web application development with PHP and CodeIgniter: MVC architecture, databases and security."
+    }
+  ],
+  "otherProjects": [
+    {
+      "date": "2025 – now",
+      "title": "EnterpriseFlow ERP",
+      "detail": "Modular ERP covering finance, procurement, inventory, sales and reporting, with configurable approvals, role-based access, audit trails and live dashboards.",
+      "tags": [
+        "ASP.NET Core MVC",
+        "SQL Server",
+        "EF Core"
+      ],
+      "link": "http://enterprise-flow.runasp.net/"
+    },
+    {
+      "date": "2024 – now",
+      "title": "Noor & Sons ERP",
+      "detail": "ERP for inventory, sales, procurement and finance with role-based access, real-time reports and streamlined approvals.",
+      "tags": [
+        "ASP.NET Core MVC",
+        "SQL Server"
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "Indoor Localization System",
+      "detail": "Precise indoor positioning and navigation using Ultra-Wideband (UWB), built into a MERN stack app.",
+      "tags": [
+        "UWB",
+        "MERN"
+      ]
+    },
+    {
+      "date": "2024",
+      "title": "GreenNest",
+      "detail": "Mobile app and Node.js backend for real-time monitoring and control of hydroponic gardens through ESP32 controllers.",
+      "tags": [
+        "Node.js",
+        "ESP32",
+        "IoT"
+      ],
+      "link": "https://github.com/Abdullah-TPL/Hydroponic_r3"
+    },
+    {
+      "date": "2023",
+      "title": "Vehicle Tracker Firmware",
+      "detail": "Firmware for a vehicle tracker with GPS and communication protocols for real-time location tracking.",
+      "tags": [
+        "Embedded C",
+        "GPS"
+      ]
+    },
+    {
+      "date": "2023 – 2024",
+      "title": "EventSynergy",
+      "detail": "Contest management platform with a PHP web app and a Flutter mobile app on one shared database.",
+      "tags": [
+        "PHP",
+        "Flutter"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "layer": "Interface",
+      "note": "What people touch",
+      "items": [
+        "React / Next.js",
+        "JavaScript",
+        "TypeScript",
+        "Tailwind CSS",
+        "Flutter",
+        "Dart"
+      ]
+    },
+    {
+      "layer": "Services",
+      "note": "Business logic and APIs",
+      "items": [
+        "ASP.NET Core",
+        "C#",
+        "Node.js / Express",
+        "Python",
+        "Laravel (PHP)",
+        "REST APIs",
+        "MVC"
+      ]
+    },
+    {
+      "layer": "Data",
+      "note": "Where it all lives",
+      "items": [
+        "SQL Server",
+        "MySQL / PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "Entity Framework Core",
+        "Firebase"
+      ]
+    },
+    {
+      "layer": "Devices",
+      "note": "Hardware and IoT",
+      "items": [
+        "Embedded C",
+        "ESP32",
+        "GPS (GT06 protocol)",
+        "UWB",
+        "ZKTeco biometrics"
+      ]
+    },
+    {
+      "layer": "Delivery",
+      "note": "Ship and maintain",
+      "items": [
+        "Docker",
+        "Git / GitHub",
+        "Postman",
+        "Figma"
+      ]
+    }
+  ]
+}
