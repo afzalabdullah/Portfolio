@@ -8,7 +8,7 @@ const Cubes3D = dynamic(() => import("./three/Cubes3D"), { ssr: false, loading: 
 const lerp = (a, b, t) => a + (b - a) * t;
 
 // My stack as a 3D cube of logo blocks. Drag to orbit it; hover a block to pop it out.
-// On wide screens it lifts out of the hero as you scroll and settles behind the page as a faded backdrop.
+// On wide screens it lifts out of the hero as you scroll and stays behind the page, changing shape (see Cubes3D).
 export default function KeyDeck({ keys }) {
   const holder = useRef(null);
   const scene = useRef(null);
@@ -29,8 +29,8 @@ export default function KeyDeck({ keys }) {
       el.style.setProperty("--px", lerp(base.x, innerWidth * 0.5, p).toFixed(1));
       el.style.setProperty("--py", lerp(base.y, innerHeight * 0.5, p).toFixed(1));
       el.style.setProperty("--ps", lerp(1, 0.82, p).toFixed(3));
-      el.style.setProperty("--po", lerp(1, 0.22, p).toFixed(3));
-      el.style.setProperty("--pb", `${(p * 3).toFixed(2)}px`);
+      el.style.setProperty("--po", lerp(1, 0.4, p).toFixed(3));
+      el.style.setProperty("--pb", `${(p * 1.2).toFixed(2)}px`);
       setAsleep(p > 0.35);
     };
     const setup = () => {

@@ -57,7 +57,7 @@ export default function Projects({ projects }) {
         </p>
       )}
 
-      {open && <ProjectSheet p={open} onClose={() => setOpen(null)} />}
+      {open && <ProjectSheet p={open} projects={projects} onPick={setOpen} onClose={() => setOpen(null)} />}
     </>
   );
 }
@@ -114,74 +114,160 @@ function Card({ p, onOpen }) {
   );
 }
 
-// Full-screen case study: large screen viewer with arrows and a filmstrip, details in a side column.
-function ProjectSheet({ p, onClose }) {
+const ICONS = {
+  prev: "M15 6l-6 6 6 6", next: "M9 6l6 6-6 6", back: "M19 12H5m6-6-6 6 6 6",
+  out: "M7 17 17 7M8 7h9v9", check: "M5 12.5l4.5 4.5L19 7",
+};
+const Ic = ({ d, s = 20 }) => (
+  <svg viewBox="0 0 24 24" width={s} height={s} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+);
+
+// Splits the long description into intro paragraphs and "- " feature bullets.
+function parse(text) {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  return {
+    intro: lines.filter((l) => !l.startsWith("- ") && !/^key features/i.test(l)),
+    features: lines.filter((l) => l.startsWith("- ")).map((l) => l.slice(2)),
+  };
+}
+
+// Full-screen case study that scrolls like a page: header and facts, a framed screen player,
+// what it does, every screen, then the next project.
+function ProjectSheet({ p, projects, onPick, onClose }) {
   const dlg = useRef(null);
+  const body = useRef(null);
   const [i, setI] = useState(0);
   const n = p.images.length;
   const phone = isPhone(p);
   const [name, sub] = split(p);
+  const { intro, features } = parse(p.longDescription || p.description);
+  const at = projects.findIndex((x) => x.id === p.id);
+  const next = projects[(at + 1) % projects.length];
+  const prev = projects[(at - 1 + projects.length) % projects.length];
   const go = (d) => setI((v) => (v + d + n) % n);
-  const paras = (p.longDescription || p.description).split("\n");
-  const round = "grid place-items-center rounded-full border border-line-2 bg-card text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink";
+  const round = "grid flex-none place-items-center rounded-full border border-line-2 bg-card text-ink transition-colors hover:border-accent hover:bg-accent hover:text-accent-ink";
 
+  useEffect(() => { dlg.current.showModal(); }, []);
+  // Switching project resets the player and jumps back to the top.
+  useEffect(() => { setI(0); body.current?.scrollTo(0, 0); }, [p.id]);
   useEffect(() => {
     const el = dlg.current;
-    el.showModal();
     const onKey = (e) => {
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
     el.addEventListener("keydown", onKey);
     return () => el.removeEventListener("keydown", onKey);
-  }, []);
+  }, [n]);
+
+  const show = (k) => { setI(k); document.getElementById("case-player")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
 
   return (
-    <dialog ref={dlg} onClose={onClose} onClick={(e) => e.target === dlg.current && dlg.current.close()} aria-labelledby="case-title"
-      className="m-0 h-dvh w-screen border-0 bg-bg p-0 text-ink backdrop-blur-xl lg:bg-bg/70 open:grid open:animate-swap grid-rows-[minmax(0,55%)_minmax(0,45%)] lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-1">
-      <div className="relative grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-4 px-3 pt-3.5 pb-2.5 sm:px-16 sm:pt-5 lg:px-20 lg:pt-10 lg:pb-6">
-        <div className="relative min-h-0">
-          <img key={p.images[i]} src={p.images[i]} alt={`${name} screen ${i + 1} of ${n}`}
-            className={`absolute inset-0 size-full animate-swap object-contain drop-shadow-[0_30px_60px_rgb(0_0_0/.7)] ${phone ? "py-2" : ""}`} />
-        </div>
-        {n > 1 && (
-          <>
-            <button className={`${round} absolute bottom-20 left-4 size-10 sm:top-[45%] sm:bottom-auto sm:size-[52px]`} onClick={() => go(-1)} aria-label="Previous screen">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 6l-6 6 6 6" /></svg>
-            </button>
-            <button className={`${round} absolute right-4 bottom-20 size-10 sm:top-[45%] sm:bottom-auto sm:size-[52px]`} onClick={() => go(1)} aria-label="Next screen">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 6l6 6-6 6" /></svg>
-            </button>
-            <div className="flex justify-center gap-2 overflow-x-auto p-1">
-              {p.images.map((src, k) => (
-                <button key={src} aria-label={`Show screen ${k + 1}`} aria-current={k === i} onClick={() => setI(k)}
-                  className="h-[54px] flex-[0_0_84px] overflow-hidden rounded-lg border-2 border-transparent bg-card opacity-45 transition hover:opacity-80 aria-[current=true]:border-accent aria-[current=true]:opacity-100">
-                  <img src={src} alt="" className="size-full object-cover object-top" />
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-      </div>
+    <dialog ref={dlg} onClose={onClose} aria-labelledby="case-title"
+      className="m-0 h-dvh w-screen flex-col border-0 bg-bg p-0 text-ink open:flex open:animate-swap">
+      <header className="flex flex-none items-center gap-2 border-b border-line px-3 py-2.5 sm:gap-3 sm:px-6">
+        <button autoFocus onClick={() => dlg.current.close()} className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-tint hover:text-ink">
+          <Ic d={ICONS.back} s={18} /> <span className="hidden sm:inline">All projects</span>
+        </button>
+        <span className="mx-auto truncate text-sm font-semibold">{name} <span className="font-normal text-faint">{at + 1} of {projects.length}</span></span>
+        <button className={`${round} size-9`} onClick={() => onPick(prev)} aria-label={`Previous project: ${split(prev)[0]}`}><Ic d={ICONS.prev} s={18} /></button>
+        <button className={`${round} size-9`} onClick={() => onPick(next)} aria-label={`Next project: ${split(next)[0]}`}><Ic d={ICONS.next} s={18} /></button>
+      </header>
 
-      <aside className="flex flex-col gap-3.5 overflow-y-auto border-t border-line bg-glass px-5 pt-[22px] pb-[26px] shadow-lg backdrop-blur-xl sm:px-[34px] sm:pt-7 sm:pb-[34px] lg:border-t-0 lg:border-l">
-        <div className="mb-4 flex items-center justify-between">
-          <span className="text-sm text-muted tabular-nums">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
-          <button autoFocus className={`${round} size-11 bg-transparent transition-transform hover:rotate-90`} onClick={() => dlg.current.close()} aria-label="Close project details">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div className="mx-auto w-[min(1180px,100%-32px)] py-10 sm:w-[min(1180px,100%-48px)] sm:py-14">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-14">
+            <div>
+              <p className="text-sm font-medium text-accent">{p.category}</p>
+              <h2 id="case-title" className="mt-3 font-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[.95] font-bold tracking-tight">{name}</h2>
+              {sub && <p className="mt-4 text-xl text-ink-2">{sub}</p>}
+              <div className="mt-6 grid max-w-[62ch] gap-3 text-muted">{intro.map((t) => <p key={t}>{t}</p>)}</div>
+            </div>
+            <dl className="glass grid content-start gap-5 self-start p-6 text-sm">
+              <div><dt className="text-muted">Type</dt><dd className="mt-1 font-medium">{p.category}</dd></div>
+              <div>
+                <dt className="text-muted">Built with</dt>
+                <dd className="mt-2 flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="rounded-md bg-tint px-2.5 py-1 text-xs text-ink-2">{t}</span>)}</dd>
+              </div>
+              <div><dt className="text-muted">Screens</dt><dd className="mt-1 font-medium">{n}</dd></div>
+              {p.link ? (
+                <a href={p.link} target="_blank" rel="noreferrer" className="btn btn-primary w-full">Visit {host(p.link)} <Ic d={ICONS.out} s={16} /></a>
+              ) : (
+                <p className="rounded-xl bg-tint px-4 py-3 text-muted">No public link for this project.</p>
+              )}
+            </dl>
+          </div>
+
+          <div id="case-player" className="mt-12 sm:mt-16">
+            <div className={`mx-auto border border-line-2 bg-device shadow-lg ${phone ? "w-[min(320px,78%)] rounded-[44px] p-2.5" : "rounded-2xl px-2 pb-2"}`}>
+              {!phone && (
+                <div className="flex h-10 items-center gap-3 px-2" aria-hidden="true">
+                  <span className="flex gap-1.5"><i className="size-2.5 rounded-full bg-line-2" /><i className="size-2.5 rounded-full bg-line-2" /><i className="size-2.5 rounded-full bg-line-2" /></span>
+                  <span className="mx-auto max-w-[360px] flex-1 truncate rounded-full bg-tint px-3.5 py-1 text-center text-xs text-muted">{host(p.link) || "private system"}</span>
+                </div>
+              )}
+              <div className={`relative overflow-hidden bg-screen ${phone ? "aspect-[9/19] rounded-[34px]" : "aspect-[16/10] rounded-lg"}`}>
+                <img key={p.images[i]} src={p.images[i]} alt={`${name} screen ${i + 1} of ${n}`}
+                  className={`absolute inset-0 size-full animate-swap ${phone ? "object-cover object-top" : "object-contain"}`} />
+              </div>
+            </div>
+            {n > 1 && (
+              <div className="mt-5 flex items-center justify-center gap-4">
+                <button className={`${round} size-11`} onClick={() => go(-1)} aria-label="Previous screen"><Ic d={ICONS.prev} /></button>
+                <div className="flex gap-1.5" role="group" aria-label="Screens">
+                  {p.images.map((src, k) => (
+                    <button key={src} onClick={() => setI(k)} aria-label={`Screen ${k + 1}`} aria-current={k === i}
+                      className="h-2 w-2 rounded-full bg-line-2 transition-all aria-[current=true]:w-6 aria-[current=true]:bg-accent" />
+                  ))}
+                </div>
+                <button className={`${round} size-11`} onClick={() => go(1)} aria-label="Next screen"><Ic d={ICONS.next} /></button>
+              </div>
+            )}
+          </div>
+
+          {features.length > 0 && (
+            <section className="mt-16 sm:mt-20" aria-labelledby="case-feat">
+              <h3 id="case-feat" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">What it does</h3>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {features.map((f) => (
+                  <li key={f} className="glass flex gap-3.5 !rounded-2xl p-5">
+                    <span className="grid size-7 flex-none place-items-center rounded-full bg-accent-soft text-accent"><Ic d={ICONS.check} s={16} /></span>
+                    <span className="text-ink-2">{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {n > 1 && (
+            <section className="mt-16 sm:mt-20" aria-labelledby="case-all">
+              <h3 id="case-all" className="font-display text-2xl font-bold tracking-tight sm:text-3xl">All screens</h3>
+              <ul className={`mt-6 grid gap-3 ${phone ? "grid-cols-2 sm:grid-cols-4" : "sm:grid-cols-2"}`}>
+                {p.images.map((src, k) => (
+                  <li key={src}>
+                    <button onClick={() => show(k)} aria-label={`Show screen ${k + 1} in the player`}
+                      className={`block w-full overflow-hidden rounded-xl border border-line-2 bg-screen transition hover:-translate-y-1 hover:border-accent ${phone ? "aspect-[9/19]" : "aspect-[16/10]"}`}>
+                      <img src={src} alt="" loading="lazy" className="size-full object-cover object-top" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <button onClick={() => onPick(next)}
+            className="group mt-20 flex w-full items-center gap-5 rounded-3xl border border-line-2 p-5 text-left transition-colors hover:border-accent sm:p-6">
+            <img src={next.images[0]} alt="" className="hidden h-24 w-40 flex-none rounded-xl object-cover object-top sm:block" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm text-muted">Next project</span>
+              <span className="mt-1 block font-display text-2xl font-bold tracking-tight sm:text-3xl">{split(next)[0]}</span>
+              <span className="block text-sm text-accent">{next.category}</span>
+            </span>
+            <span className={`${round} size-12 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink`}><Ic d={ICONS.next} /></span>
           </button>
         </div>
-        <p className="text-sm font-medium text-accent">{p.category}</p>
-        <h3 id="case-title" className="text-[1.7rem] leading-[1.05] font-semibold tracking-tight sm:text-[2.2rem]">{name}</h3>
-        {sub && <p className="-mt-1 text-[1.05rem] text-muted">{sub}</p>}
-        <div className="my-2 grid gap-3 border-y border-line py-[18px] text-ink-2">{paras.map((t) => <p key={t}>{t}</p>)}</div>
-        <h4 className="text-sm font-medium text-muted">Built with</h4>
-        <ul className="flex flex-wrap gap-2">{p.tags.map((t) => <li key={t} className="rounded-full border border-glass-border bg-glass px-3.5 py-1.5 text-sm text-muted">{t}</li>)}</ul>
-        <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
-          {p.link && <a className="btn btn-primary" href={p.link} target="_blank" rel="noreferrer">Visit live site</a>}
-          <button className="btn btn-ghost" onClick={() => dlg.current.close()}>Back to projects</button>
-        </div>
-      </aside>
+      </div>
     </dialog>
   );
 }
+

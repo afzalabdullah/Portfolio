@@ -10,6 +10,7 @@ import KeyDeck from "../components/KeyDeck";
 import { deckKeys, stackIcon } from "../data/keys";
 import Reveal from "../components/Reveal";
 import CommandPalette from "../components/CommandPalette";
+import Preloader from "../components/Preloader";
 
 // Fixed star positions so the build output never changes between renders.
 const STARS = Array.from({ length: 110 }, (_, i) => [(i * 37.3) % 100, (i * 61.7) % 100, (i % 7) * 0.6, i % 9 === 0, 18 + (i % 6) * 5, ((i * 13) % 21) - 10]);
@@ -38,6 +39,7 @@ export default async function Home() {
           <b className="shoot" /><b className="shoot" />
         </div>
       </div>
+      <Preloader />
       <Cursor />
       <Nav />
 

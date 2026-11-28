@@ -84,7 +84,8 @@
 
 /* Hero lines in on load: the one orchestrated moment */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-in > :first-child { animation: fade-up .9s var(--ease-out) both; } /* never the cube column: a transform there would trap the fixed cube */
+  [data-loaded] .hero-in > :first-child { animation: fade-up .9s var(--ease-out) both; } /* starts as the loader lifts */
+  :root:not([data-loaded]) .hero-in > :first-child { opacity: 0; } /* never the cube column: a transform there would trap the fixed cube */
 }
 
 /* Scroll reveal (Reveal.js adds .reveal / .in) */
